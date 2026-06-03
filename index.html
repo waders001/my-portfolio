@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | {{YOUR_NAME}} - Portfolio</title>
+    <title>Home | Wade Tubbs - Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -46,6 +46,21 @@
             color: #94a3b8;
         }
         
+        .project-tech {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3b82f6;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+        
+        body.dark-mode .project-tech {
+            background: #1e293b;
+            color: #60a5fa;
+        }
+        
         @media (max-width: 768px) {
             .hero-wrapper {
                 min-height: auto;
@@ -64,8 +79,8 @@
                     <div class="avatar">
                         <i class="fas fa-user-astronaut"></i>
                     </div>
-                    <h1 class="hero-title">Hi, I'm <span style="color: #3b82f6;">{{YOUR_NAME}}</span></h1>
-                    <p class="hero-subtitle">{{YOUR_TITLE}}</p>
+                    <h1 class="hero-title">Hi, I'm <span style="color: #3b82f6;">Wade Tubbs</span></h1>
+                    <p class="hero-subtitle">Web Developer & Template Creator</p>
                     <a href="/projects.html" class="btn">View My Work →</a>
                 </section>
 
@@ -73,19 +88,18 @@
                 <section style="padding: 3rem 0 4rem 0;">
                     <h2 class="text-center mb-4">Featured Projects</h2>
                     <div class="grid">
-                        <!-- PROJECT CARD TEMPLATE - Copy this block for each project -->
-                        <div class="card" onclick="showProjectDetails('{{PROJECT_TITLE}}', '{{PROJECT_DESCRIPTION}}', '{{PROJECT_TECH}}')">
-                            <h3>{{PROJECT_TITLE}}</h3>
-                            <p>{{PROJECT_DESCRIPTION}}</p>
-                            <span style="display: inline-block; background: #e0e7ff; color: #3b82f6; font-size: 0.8rem; padding: 0.2rem 0.8rem; border-radius: 20px; margin-top: 1rem;">{{PROJECT_TECH}}</span>
+                        <!-- Project 1 -->
+                        <div class="card" onclick="showProjectDetails('Template Websites', 'Professional website templates for developers and creators who need a starting point.', 'HTML, CSS, JavaScript')">
+                            <h3>Template Websites</h3>
+                            <p>Professional website templates for developers and creators who need a starting point.</p>
+                            <span class="project-tech">HTML, CSS, JavaScript</span>
                         </div>
-                        <!-- END PROJECT CARD TEMPLATE -->
                         
-                        <!-- Example project (replace with your own) -->
-                        <div class="card" onclick="showProjectDetails('Project Name', 'Short description of your project', 'Tech Stack')">
-                            <h3>Your Project Name</h3>
-                            <p>Describe what this project does and why it's cool.</p>
-                            <span style="display: inline-block; background: #e0e7ff; color: #3b82f6; font-size: 0.8rem; padding: 0.2rem 0.8rem; border-radius: 20px; margin-top: 1rem;">Your Tech</span>
+                        <!-- Project 2 - Add your second real project here -->
+                        <div class="card" onclick="showProjectDetails('Portfolio Template', 'A clean, responsive portfolio template with dark mode', 'HTML, CSS, JS')">
+                            <h3>Portfolio Template</h3>
+                            <p>A clean, responsive portfolio template with dark mode and component-based architecture.</p>
+                            <span class="project-tech">HTML, CSS, JavaScript</span>
                         </div>
                     </div>
                 </section>

@@ -169,7 +169,7 @@ async function loadComponent(elementId, componentPath) {
 function updateFooterYear() {
     const footerYear = document.getElementById('footer-year');
     if (footerYear) {
-        footerYear.textContent = `© ${new Date().getFullYear()} {{YOUR_NAME}}. All rights reserved.`;
+        footerYear.textContent = `© ${new Date().getFullYear()} Wade Tubbs. All rights reserved.`;
     }
 }
 
@@ -185,7 +185,7 @@ function showProjectDetails(title, description, tech) {
 // ============ CONTACT FUNCTIONS ============
 function copyEmail(email) {
     // If no email provided, try to get from placeholder or use default
-    if (!email || email === '{{YOUR_EMAIL}}') {
+    if (!email || email === 'waderyantubbs15@yahoo.com') {
         email = 'your@email.com';
     }
     

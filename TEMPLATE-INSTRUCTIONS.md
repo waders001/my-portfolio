@@ -2,7 +2,7 @@
 
 ## What You're Seeing in Live Server:
 
-You'll see `{{YOUR_NAME}}`, `{{YOUR_TITLE}}`, etc. as plain text.  
+You'll see `Wade Tubbs`, `Web Developer`, etc. as plain text.  
 **This is normal!** These are placeholders you need to replace with your actual information.
 
 ## Step-by-Step Personalization:
@@ -14,43 +14,43 @@ Open **each HTML file** and use **Find & Replace** (Ctrl+H or Cmd+H):
 #### In `index.html`:
 | Find | Replace With |
 |------|---------------|
-| `{{YOUR_NAME}}` | Your actual name (e.g., "John Doe") |
-| `{{YOUR_TITLE}}` | Your title (e.g., "Frontend Developer") |
-| `{{PROJECT_TITLE}}` | Your project name |
-| `{{PROJECT_DESCRIPTION}}` | What your project does |
-| `{{PROJECT_TECH}}` | Technologies used |
+| `Wade Tubbs` | Your actual name (e.g., "John Doe") |
+| `Web Developer` | Your title (e.g., "Frontend Developer") |
+| `Template Websites` | Your project name |
+| `Make websites for people who don't know how, or need a place to start.` | What your project does |
+| `Your Tech Stack` | Technologies used |
 
 #### In `about.html`:
 | Find | Replace With |
 |------|---------------|
-| `{{YOUR_NAME}}` | Your actual name |
-| `{{YOUR_BIO}}` | Your story (2-3 sentences) |
-| `{{YOUR_INTERESTS}}` | What you love doing |
-| `{{YOUR_CURRENT_FOCUS}}` | What you're learning/building |
-| `{{YEARS_EXPERIENCE}}` | Number (e.g., "5+") |
+| `Wade Tubbs` | Your actual name |
+| `I'm a passionate web developer from [your location] building modern web applications.` | Your story (2-3 sentences) |
+| `Building web apps, learning new tech, open source, and coffee.` | What you love doing |
+| `Currently learning React and exploring AI integration.` | What you're learning/building |
+| `3` | Number (e.g., "5+") |
 
 #### In `contact.html`:
 | Find | Replace With |
 |------|---------------|
-| `{{YOUR_NAME}}` | Your actual name |
-| `{{YOUR_EMAIL}}` | Your email address |
-| `{{YOUR_GITHUB}}` | GitHub username |
-| `{{YOUR_LINKEDIN}}` | LinkedIn username |
-| `{{YOUR_TWITTER}}` | Twitter handle |
+| `Wade Tubbs` | Your actual name |
+| `waderyantubbs15@yahoo.com` | Your email address |
+| `waders001` | GitHub username |
+| `wade-tubbs` | LinkedIn username |
+| `@waders001` | Twitter handle |
 
 #### In `projects.html`:
 | Find | Replace With |
 |------|---------------|
-| `{{YOUR_NAME}}` | Your actual name |
-| `{{PROJECT_TITLE}}` | Your project name |
-| `{{PROJECT_DESCRIPTION}}` | Project description |
-| `{{PROJECT_TECH}}` | Tech stack |
+| `Wade Tubbs` | Your actual name |
+| `Template Websites` | Your project name |
+| `Make websites for people who don't know how, or need a place to start.` | Project description |
+| `Your Tech Stack` | Tech stack |
 
 #### In `js/main.js`:
 | Find | Replace With |
 |------|---------------|
-| `{{YOUR_NAME}}` | Your actual name |
-| `{{YOUR_EMAIL}}` | Your email address |
+| `Wade Tubbs` | Your actual name |
+| `waderyantubbs15@yahoo.com` | Your email address |
 
 ### Step 2: Add Your Projects
 

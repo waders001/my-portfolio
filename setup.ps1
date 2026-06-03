@@ -26,12 +26,12 @@ Set-Location "../$newFolder"
 # Replace placeholders in HTML files
 Get-ChildItem -Path . -Include "*.html" -Recurse | ForEach-Object {
     (Get-Content $_.FullName) `
-        -replace "{{YOUR_NAME}}", $userName `
-        -replace "{{YOUR_EMAIL}}", $userEmail `
-        -replace "{{YOUR_TITLE}}", $userTitle `
-        -replace "{{YOUR_BIO}}", $userBio `
-        -replace "{{YOUR_GITHUB}}", $userGithub `
-        -replace "{{YOUR_LINKEDIN}}", $userLinkedin |
+        -replace "Wade Tubbs", $userName `
+        -replace "waderyantubbs15@yahoo.com", $userEmail `
+        -replace "Web Developer", $userTitle `
+        -replace "I'm a passionate web developer from [your location] building modern web applications.", $userBio `
+        -replace "waders001", $userGithub `
+        -replace "wade-tubbs", $userLinkedin |
     Set-Content $_.FullName
 }
 
