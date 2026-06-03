@@ -2,14 +2,193 @@
 <header>
     <div class="container">
         <nav>
-            <a href="/" class="logo">Portfolio.</a>
+            <a href="/" class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Wade Tubbs</span>
+            </a>
             <div class="nav-links">
                 <a href="/" data-page="home">Home</a>
                 <a href="/about.html" data-page="about">About</a>
                 <a href="/projects.html" data-page="projects">Projects</a>
                 <a href="/contact.html" data-page="contact">Contact</a>
-                <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+                <button class="dark-mode-toggle" id="darkModeToggleBtn" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="/contact.html" class="nav-cta">Let's Talk</a>
             </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
         </nav>
     </div>
 </header>
+
+<style>
+    /* Modern Header Styles */
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-decoration: none;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .logo-icon {
+        font-size: 1.5rem;
+        color: #667eea;
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+    }
+    
+    .nav-cta {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 0.5rem 1.2rem;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    }
+    
+    .nav-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    body.dark-mode .nav-cta {
+        box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+    }
+    
+    .dark-mode-toggle {
+        background: rgba(0,0,0,0.05);
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 50%;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        color: #4b5563;
+    }
+    
+    .dark-mode-toggle i {
+        font-size: 1.2rem;
+        transition: all 0.2s ease;
+    }
+    
+    body.dark-mode .dark-mode-toggle {
+        background: rgba(255,255,255,0.1);
+    }
+    
+    body.dark-mode .dark-mode-toggle i {
+        color: #fbbf24;
+    }
+    
+    .dark-mode-toggle:hover {
+        background: rgba(102, 126, 234, 0.2);
+        transform: rotate(15deg);
+    }
+    
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: inherit;
+        padding: 0.5rem;
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-menu-btn {
+            display: block;
+        }
+        
+        .nav-links {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: white;
+            flex-direction: column;
+            padding: 2rem;
+            gap: 1.5rem;
+            transition: left 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .nav-links {
+            background: #0f172a;
+        }
+        
+        .nav-links.active {
+            left: 0;
+        }
+        
+        .nav-cta {
+            width: fit-content;
+        }
+    }
+</style>
+
+<script>
+    // Function to update the toggle button icon
+    function updateToggleIcon() {
+        const btn = document.getElementById('darkModeToggleBtn');
+        if (!btn) return;
+        
+        const icon = btn.querySelector('i');
+        if (document.body.classList.contains('dark-mode')) {
+            icon.className = 'fas fa-sun';
+        } else {
+            icon.className = 'fas fa-moon';
+        }
+    }
+    
+    // Mobile menu toggle
+    (function() {
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileBtn && navLinks) {
+            mobileBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                const icon = mobileBtn.querySelector('i');
+                if (navLinks.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    if (mobileBtn.querySelector('i')) {
+                        mobileBtn.querySelector('i').classList.remove('fa-times');
+                        mobileBtn.querySelector('i').classList.add('fa-bars');
+                    }
+                });
+            });
+        }
+    })();
+    
+    // Update icon when DOM loads
+    document.addEventListener('DOMContentLoaded', updateToggleIcon);
+</script>

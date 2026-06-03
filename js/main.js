@@ -6,24 +6,61 @@
 // ============ DARK MODE ============
 function toggleDarkMode() {
     document.body.classList.toggle('dark-mode');
-    const button = document.querySelector('.dark-mode-toggle');
-    if (document.body.classList.contains('dark-mode')) {
-        button.textContent = '☀️';
-        localStorage.setItem('darkMode', 'enabled');
-        showToast('Dark mode enabled 🌙');
+    
+    // Update the icon in the header
+    const btn = document.getElementById('darkModeToggleBtn');
+    if (btn) {
+        const icon = btn.querySelector('i');
+        if (document.body.classList.contains('dark-mode')) {
+            icon.className = 'fas fa-sun';
+            localStorage.setItem('darkMode', 'enabled');
+            showToast('Dark mode enabled 🌙');
+        } else {
+            icon.className = 'fas fa-moon';
+            localStorage.setItem('darkMode', 'disabled');
+            showToast('Light mode enabled ☀️');
+        }
     } else {
-        button.textContent = '🌙';
-        localStorage.setItem('darkMode', 'disabled');
-        showToast('Light mode enabled ☀️');
+        // Fallback if button not found by ID
+        const button = document.querySelector('.dark-mode-toggle');
+        if (document.body.classList.contains('dark-mode')) {
+            if (button) button.textContent = '☀️';
+            localStorage.setItem('darkMode', 'enabled');
+            showToast('Dark mode enabled 🌙');
+        } else {
+            if (button) button.textContent = '🌙';
+            localStorage.setItem('darkMode', 'disabled');
+            showToast('Light mode enabled ☀️');
+        }
     }
 }
 
 function loadDarkModePreference() {
     const darkMode = localStorage.getItem('darkMode');
+    const btn = document.querySelector('.dark-mode-toggle');
+    
     if (darkMode === 'enabled') {
         document.body.classList.add('dark-mode');
-        const button = document.querySelector('.dark-mode-toggle');
-        if (button) button.textContent = '☀️';
+        if (btn) {
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = 'fas fa-sun';
+                icon.style.color = '#fbbf24';
+            } else {
+                btn.textContent = '☀️';
+            }
+        }
+    } else {
+        document.body.classList.remove('dark-mode');
+        if (btn) {
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = 'fas fa-moon';
+                icon.style.color = '';
+            } else {
+                btn.textContent = '🌙';
+            }
+        }
     }
 }
 
@@ -184,9 +221,9 @@ function showProjectDetails(title, description, tech) {
 
 // ============ CONTACT FUNCTIONS ============
 function copyEmail(email) {
-    // If no email provided, try to get from placeholder or use default
-    if (!email || email === 'waderyantubbs15@yahoo.com') {
-        email = 'your@email.com';
+    // If no email provided, use default
+    if (!email || email === '{{YOUR_EMAIL}}') {
+        email = 'waderyantubbs15@yahoo.com';
     }
     
     navigator.clipboard.writeText(email).then(() => {
@@ -223,7 +260,7 @@ function scrollToSection(sectionId) {
     }
 }
 
-// ============ BACK TO TOP BUTTON (optional feature) ============
+// ============ BACK TO TOP BUTTON ============
 function initBackToTop() {
     // Create back to top button if it doesn't exist
     if (!document.getElementById('backToTop')) {
@@ -234,7 +271,7 @@ function initBackToTop() {
             position: fixed;
             bottom: 2rem;
             right: 2rem;
-            background: #3b82f6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             width: 45px;
             height: 45px;
@@ -246,7 +283,7 @@ function initBackToTop() {
             transition: all 0.3s ease;
             font-size: 1.5rem;
             z-index: 99;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         `;
         btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         document.body.appendChild(btn);
@@ -264,7 +301,7 @@ function initBackToTop() {
     }
 }
 
-// ============ ANIMATE SKILLS TAGS (optional) ============
+// ============ ANIMATE SKILLS TAGS ============
 function initSkillsAnimation() {
     const skillTags = document.querySelectorAll('.skill-tag');
     if (skillTags.length) {
@@ -316,11 +353,3 @@ document.addEventListener('visibilitychange', () => {
         setActiveNavLink();
     }
 });
-
-// Preload dark mode to prevent flash of wrong theme
-(function() {
-    const darkMode = localStorage.getItem('darkMode');
-    if (darkMode === 'enabled') {
-        document.documentElement.style.backgroundColor = '#1a1a2e';
-    }
-})();

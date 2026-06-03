@@ -4,104 +4,330 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Wade Tubbs - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* About page specific styles */
         .about-container {
-            max-width: 800px;
+            max-width: 1400px;
             margin: 0 auto;
-            padding: 2rem 0;
+            padding: 2rem;
         }
         
-        .about-card {
-            margin-bottom: 2rem;
+        /* Hero section for about page */
+        .about-hero {
+            text-align: center;
+            margin-bottom: 3rem;
         }
         
-        .about-card h2 {
+        .about-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Two column layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Bio section */
+        .bio-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .bio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .bio-card {
+            background: #1e293b;
+            border-color: rgba(255,255,255,0.05);
+        }
+        
+        .bio-card h2 {
+            font-size: 1.5rem;
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
         
-        .about-card h2 i {
-            color: #3b82f6;
+        .bio-card h2 i {
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+        
+        .bio-card p {
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        body.dark-mode .bio-card p {
+            color: #94a3b8;
+        }
+        
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+        
+        /* Skills section */
+        .skills-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        body.dark-mode .skills-section {
+            background: #1e293b;
+        }
+        
+        .skills-section h2 {
             font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .skills-section h2 i {
+            color: #667eea;
         }
         
         .skills-cloud {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-top: 1rem;
+            gap: 0.8rem;
         }
         
         .skill-tag {
-            background: #e0e7ff;
-            color: #3b82f6;
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            color: #667eea;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
             font-size: 0.9rem;
-            transition: transform 0.2s;
-            display: inline-block;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
         
         .skill-tag:hover {
-            transform: scale(1.05);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
         }
         
         body.dark-mode .skill-tag {
+            background: #2d3748;
+            color: #8b5cf6;
+        }
+        
+        body.dark-mode .skill-tag:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        /* Interests & Focus grid */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .interest-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .interest-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .interest-card {
             background: #1e293b;
-            color: #60a5fa;
         }
         
-        .about-header {
-            text-align: center;
-            margin-bottom: 2rem;
+        .interest-card i {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
         }
         
-        .about-header h1 {
-            font-size: 2.5rem;
+        .interest-card h3 {
+            font-size: 1.2rem;
             margin-bottom: 0.5rem;
+        }
+        
+        .interest-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        body.dark-mode .interest-card p {
+            color: #94a3b8;
+        }
+        
+        @media (max-width: 968px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .interests-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .about-hero h1 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Anti-flash script - runs immediately -->
+    <script>
+        (function() {
+            const darkMode = localStorage.getItem('darkMode');
+            if (darkMode === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
     <div id="header-placeholder"></div>
 
     <main>
-        <div class="container">
-            <div class="about-container">
-                <div class="about-header">
-                    <h1>About Me</h1>
-                    <p style="color: #6b7280;">Get to know me better</p>
-                </div>
-                
-                <div class="about-card card">
-                    <h2><i class="fas fa-user"></i> Who I Am</h2>
-                    <p>I'm a passionate web developer from [your location] building modern web applications.</p>
-                </div>
+        <div class="about-container">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h1>About Me</h1>
+                <p>Get to know the person behind the code</p>
+            </div>
 
-                <div class="about-card card">
-                    <h2><i class="fas fa-code"></i> Skills & Technologies</h2>
-                    <div class="skills-cloud">
-                        <!-- ADD YOUR SKILLS HERE -->
-                        <!-- Example: <span class="skill-tag">JavaScript</span> -->
-                        <span class="skill-tag">Skill 1</span>
-                        <span class="skill-tag">Skill 2</span>
-                        <span class="skill-tag">Skill 3</span>
+            <!-- Two Column Layout -->
+            <div class="about-grid">
+                <!-- Left Column - Bio -->
+                <div class="bio-card">
+                    <h2>
+                        <i class="fas fa-user"></i> 
+                        Who I Am
+                    </h2>
+                    <p>I'm Wade Tubbs, a passionate web developer and template creator with a focus on building clean, responsive websites that help people establish their online presence.</p>
+                    <p>I believe that great design should be accessible to everyone, which is why I create templates that are both beautiful and easy to use. My goal is to help developers and creators launch their ideas faster without sacrificing quality.</p>
+                    
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Coffee Cups</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="about-card card">
-                    <h2><i class="fas fa-heart"></i> What I Love</h2>
-                    <p>Building web apps, learning new tech, open source, and coffee.</p>
+                <!-- Right Column - Philosophy -->
+                <div class="bio-card">
+                    <h2>
+                        <i class="fas fa-quote-right"></i> 
+                        My Philosophy
+                    </h2>
+                    <p>I believe in writing clean, maintainable code that stands the test of time. Every project I work on is built with attention to detail, performance, and user experience.</p>
+                    <p>My approach combines modern design principles with practical functionality, ensuring that every website I create not only looks great but also works flawlessly across all devices.</p>
+                    <p style="margin-top: 1.5rem; font-style: italic; color: #667eea;">"Code is poetry, and I strive to write verses that inspire."</p>
                 </div>
+            </div>
 
-                <div class="about-card card">
-                    <h2><i class="fas fa-rocket"></i> Current Focus</h2>
-                    <p>Currently learning React and exploring AI integration.</p>
+            <!-- Skills Section -->
+            <div class="skills-section">
+                <h2>
+                    <i class="fas fa-code"></i> 
+                    Skills & Technologies
+                </h2>
+                <div class="skills-cloud">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Responsive Design</span>
+                    <span class="skill-tag">Git & GitHub</span>
+                    <span class="skill-tag">UI/UX Principles</span>
+                    <span class="skill-tag">Figma</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">VS Code</span>
+                </div>
+            </div>
+
+            <!-- Interests & Current Focus Grid -->
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>What I Love</h3>
+                    <p>Building things, learning new technologies, contributing to open source, and helping others succeed in their coding journey.</p>
+                </div>
+                <div class="interest-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Current Focus</h3>
+                    <p>Exploring advanced JavaScript frameworks, improving my design skills, and creating more templates for the community.</p>
                 </div>
             </div>
         </div>

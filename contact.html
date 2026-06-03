@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact | Wade Tubbs - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
         .contact-container {
-            max-width: 700px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2rem 0;
         }
@@ -21,11 +21,17 @@
         
         .contact-header h1 {
             font-size: 2.5rem;
+            font-weight: 800;
             margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         
         .contact-header p {
             color: #6b7280;
+            font-size: 1.1rem;
         }
         
         body.dark-mode .contact-header p {
@@ -34,6 +40,28 @@
         
         .contact-card {
             margin-bottom: 1.5rem;
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .contact-card {
+            background: #1e293b;
+            border-color: rgba(255,255,255,0.05);
+        }
+        
+        .contact-card i.fa-envelope {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
         
         .social-icons {
@@ -46,12 +74,19 @@
         .social-icon {
             font-size: 2rem;
             color: #4b5563;
-            transition: color 0.2s, transform 0.2s;
+            transition: all 0.3s ease;
             cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
         }
         
         .social-icon:hover {
-            color: #3b82f6;
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            color: #667eea;
             transform: translateY(-3px);
         }
         
@@ -59,21 +94,26 @@
             color: #94a3b8;
         }
         
+        body.dark-mode .social-icon:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
         .contact-form input,
         .contact-form textarea {
             width: 100%;
-            padding: 0.8rem;
+            padding: 0.8rem 1rem;
             margin-bottom: 1rem;
             border: 1px solid #e5e7eb;
-            border-radius: 8px;
+            border-radius: 12px;
             font-family: inherit;
-            transition: border-color 0.2s;
+            transition: all 0.3s ease;
             background: white;
         }
         
         body.dark-mode .contact-form input,
         body.dark-mode .contact-form textarea {
-            background: #1e293b;
+            background: #0f172a;
             border-color: #334155;
             color: white;
         }
@@ -81,17 +121,51 @@
         .contact-form input:focus,
         .contact-form textarea:focus {
             outline: none;
-            border-color: #3b82f6;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #9ca3af;
+        }
+        
+        .contact-form button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
         }
         
         @media (max-width: 768px) {
+            .contact-container {
+                padding: 1rem;
+            }
             .social-icons {
                 gap: 1rem;
+            }
+            .contact-header h1 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Anti-flash script - runs immediately -->
+    <script>
+        (function() {
+            const darkMode = localStorage.getItem('darkMode');
+            if (darkMode === 'enabled') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
+
     <div id="header-placeholder"></div>
 
     <main>
@@ -102,14 +176,14 @@
                     <p>I'd love to hear from you</p>
                 </div>
                 
-                <div class="contact-card card" style="text-align: center;">
-                    <i class="fas fa-envelope" style="font-size: 3rem; color: #3b82f6; margin-bottom: 1rem;"></i>
+                <div class="contact-card" style="text-align: center;">
+                    <i class="fas fa-envelope" style="font-size: 3rem; margin-bottom: 1rem;"></i>
                     <h3>Email Me</h3>
                     <p style="margin: 1rem 0; color: #6b7280;">waderyantubbs15@yahoo.com</p>
                     <button class="btn" onclick="copyEmail('waderyantubbs15@yahoo.com')">Copy Email</button>
                 </div>
 
-                <div class="contact-card card" style="text-align: center;">
+                <div class="contact-card" style="text-align: center;">
                     <h3>Find Me Online</h3>
                     <div class="social-icons">
                         <i class="fab fa-github social-icon" onclick="showToast('GitHub: waders001')"></i>
@@ -118,7 +192,7 @@
                     </div>
                 </div>
 
-                <div class="contact-card card">
+                <div class="contact-card">
                     <h3 style="margin-bottom: 1rem;">Send a Message</h3>
                     <form class="contact-form" onsubmit="handleContactForm(event)">
                         <input type="text" placeholder="Your Name" required>

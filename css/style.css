@@ -1,4 +1,8 @@
 /* css/style.css */
+/* ============================================ */
+/* BASE STYLES */
+/* ============================================ */
+
 * {
     margin: 0;
     padding: 0;
@@ -28,6 +32,11 @@ body.dark-mode header {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 2rem;
+}
+
+/* Header container override for wider layout */
+header .container {
+    max-width: 1400px;
 }
 
 /* Header Styles */
@@ -261,7 +270,7 @@ body.dark-mode .modal-content {
 .py-4 { padding-top: 2rem; padding-bottom: 2rem; }
 
 /* ============================================ */
-/* ADD THESE LAYOUT RULES - FIXED PAGE STRUCTURE */
+/* LAYOUT RULES - FIXED PAGE STRUCTURE          */
 /* ============================================ */
 
 /* Make html and body take full height */
@@ -288,7 +297,7 @@ main {
 footer {
     flex-shrink: 0;
     width: 100%;
-    margin-top: 0; /* Remove auto margin */
+    margin-top: 0;
 }
 
 /* Remove default margin-top from footer in dark mode */
@@ -322,12 +331,364 @@ section {
     width: 100%;
 }
 
-/* Responsive adjustments */
+/* ============================================ */
+/* MODERN HEADER & FOOTER STYLES                */
+/* ============================================ */
+
+/* Modern Header Styles */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    color: #667eea;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+}
+
+.nav-cta {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+body.dark-mode .nav-cta {
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.dark-mode-toggle {
+    background: rgba(0,0,0,0.05);
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background: rgba(255,255,255,0.1);
+}
+
+.dark-mode-toggle:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: rotate(15deg);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+    padding: 0.5rem;
+}
+
+/* Enhanced header background */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+body.dark-mode header {
+    background: rgba(15, 23, 42, 0.95);
+    border-bottom-color: rgba(255,255,255,0.05);
+}
+
+/* Better active nav indicator */
+.nav-links a.active {
+    background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+    border-radius: 30px;
+    padding: 0.3rem 1rem;
+}
+
+.nav-links a.active::after {
+    display: none;
+}
+
+/* Hover effect for nav links */
+.nav-links a:not(.nav-cta):hover {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-radius: 30px;
+    padding: 0.3rem 1rem;
+    margin: -0.3rem -1rem;
+}
+
+/* Modern Footer Styles */
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem 1.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+}
+
+.footer-bio {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #6b7280;
+    margin: 1rem 0;
+}
+
+body.dark-mode .footer-bio {
+    color: #94a3b8;
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-link {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4b5563;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+body.dark-mode .social-link {
+    background: rgba(255,255,255,0.1);
+    color: #94a3b8;
+}
+
+.social-link:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.footer-links h4 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #1f2937;
+}
+
+body.dark-mode .footer-links h4 {
+    color: #e0e0e0;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.6rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #6b7280;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #667eea;
+}
+
+body.dark-mode .footer-links a:hover {
+    color: #8b5cf6;
+}
+
+.footer-newsletter p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+body.dark-mode .footer-newsletter p {
+    color: #94a3b8;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 30px;
+    font-family: inherit;
+    background: white;
+}
+
+body.dark-mode .newsletter-form input {
+    background: #1e293b;
+    border-color: #334155;
+    color: white;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.newsletter-form button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: white;
+}
+
+.newsletter-form button:hover {
+    transform: translateX(3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+body.dark-mode .footer-bottom {
+    border-top-color: #334155;
+}
+
+.footer-credit {
+    margin-top: 0.3rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 968px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
 @media (max-width: 768px) {
     .nav-links {
         gap: 1rem;
     }
     .container {
         padding: 0 1rem;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: white;
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        transition: left 0.3s ease;
+        z-index: 999;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    body.dark-mode .nav-links {
+        background: #0f172a;
+    }
+    
+    .nav-links.active {
+        left: 0;
+    }
+    
+    .nav-cta {
+        width: fit-content;
+    }
+    
+    .nav-links a:not(.nav-cta):hover {
+        padding: 0.5rem 1rem;
+        margin: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .footer-links ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .footer-links li {
+        margin-bottom: 0;
     }
 }
